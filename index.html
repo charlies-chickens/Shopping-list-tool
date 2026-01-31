@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping List Total</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: radial-gradient(circle, #0d1b2a 0%, #000 100%);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Stars background */
+    body::before {
+      content: '';
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background-color: darkblue;
+    }
+
+    @keyframes twinkle {
+      from {transform: translate(0,0);}
+      to {transform: translate(-1000px, 1000px);}
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      background: rgba(0, 18, 51, 0.85);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.7);
+      max-width: 500px;
+      width: 90%;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #a1c4fd;
+    }
+
+    input {
+      width: calc(100% - 20px);
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      border: none;
+      outline: none;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 15px;
+      border: none;
+      background: #3a539b;
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-bottom: 10px;
+    }
+
+    button:hover {
+      background: #5c6bc0;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      max-height: 200px;
+      overflow-y: auto;
+      margin-top: 20px;
+      border-top: 1px solid #555;
+    }
+
+    li {
+      padding: 8px;
+      border-bottom: 1px solid #555;
+      display: flex;
+      justify-content: space-between;
+      font-size: 16px;
+    }
+
+    .total {
+      margin-top: 15px;
+      font-size: 20px;
+      text-align: right;
+      font-weight: bold;
+      color: #a1c4fd;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Shopping List</h1>
+    <input type="text" id="item" placeholder="Item name">
+    <input type="number" id="price" placeholder="Price" min="0" step="0.01">
+    <input type="number" id="quantity" placeholder="Quantity" min="1" step="1">
+    <button onclick="addItem()">Add Up Total</button>
+    <button onclick="clearAll()">Clear All</button>
+    <ul id="list"></ul>
+    <div class="total" id="total">Total: $0.00</div>
+  </div>
+
+  <script>
+    const list = document.getElementById('list');
+    const totalDisplay = document.getElementById('total');
+    let totalAmount = 0;
+
+    function addItem() {
+      const itemName = document.getElementById('item').value.trim();
+      const price = parseFloat(document.getElementById('price').value);
+      const quantity = parseInt(document.getElementById('quantity').value);
+
+      if (!itemName || isNaN(price) || isNaN(quantity) || price < 0 || quantity <= 0) {
+        alert('Please enter valid item, price and quantity');
+        return;
+      }
+
+      const itemTotal = price * quantity;
+      totalAmount += itemTotal;
+
+      const li = document.createElement('li');
+      li.textContent = `${quantity} × ${itemName}`;
+      const span = document.createElement('span');
+      span.textContent = `$${itemTotal.toFixed(2)}`;
+      li.appendChild(span);
+      list.appendChild(li);
+
+      totalDisplay.textContent = `Total: $${totalAmount.toFixed(2)}`;
+
+      document.getElementById('item').value = '';
+      document.getElementById('price').value = '';
+      document.getElementById('quantity').value = '';
+    }
+
+    function clearAll() {
+      list.innerHTML = '';
+      totalAmount = 0;
+      totalDisplay.textContent = `Total: $0.00`;
+    }
+  </script>
+</body>
+</html>
+`
